@@ -1,0 +1,748 @@
+<html lang="zh-CN">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NE团队 | 创新驱动 · 精密缔造未来</title>
+  <!-- 引入 Google Fonts 增强现代感 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (免费图标库) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f4fa 0%, #e9eef4 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1A2C3E;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem 5rem;
+        }
+
+        /* 团队头部 Hero 区域 */
+        .team-hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 105, 180, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #0A5C8E;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0,105,180,0.2);
+            transition: all 0.3s ease;
+        }
+        .badge:hover {
+            transform: translateY(-2px);
+            background: rgba(0, 105, 180, 0.2);
+            border-color: rgba(0,105,180,0.4);
+        }
+
+        .team-hero h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', monospace;
+            background: linear-gradient(135deg, #0B2B3B, #1B6B8F, #0F4C6F);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .team-hero .highlight {
+            color: #1C6E8F;
+            border-bottom: 3px solid #2F9BCB;
+            display: inline-block;
+        }
+
+        .tagline {
+            font-size: 1.35rem;
+            color: #2c475c;
+            max-width: 700px;
+            margin: 0 auto 1.2rem;
+            font-weight: 400;
+        }
+
+        .desc {
+            font-size: 1.05rem;
+            color: #3E5A6C;
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* 核心使命卡片 */
+        .mission-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2.2rem 2rem;
+            margin: 2.5rem 0 3.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            transition: all 0.3s ease;
+        }
+        .mission-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .mission-text {
+            flex: 2;
+        }
+
+        .mission-text h3 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #0B3B4F;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mission-text p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #2C4A62;
+            margin-bottom: 1rem;
+        }
+
+        .mission-stats {
+            flex: 1;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: #F6FAFE;
+            padding: 1rem 1.2rem;
+            border-radius: 1.5rem;
+            min-width: 100px;
+            transition: all 0.3s ease;
+        }
+        .stat-item:hover {
+            transform: translateY(-4px);
+            background: #EFF4FC;
+            box-shadow: 0 8px 16px -8px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1C6E8F;
+            font-family: 'Space Grotesk', monospace;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            color: #5C7B91;
+        }
+
+        /* 核心支柱网格 */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0 4rem;
+        }
+
+        .pillar {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 2rem 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E9F0F5;
+        }
+
+        .pillar:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 36px -12px rgba(27, 107, 143, 0.18);
+            border-color: #CBE4F0;
+        }
+
+        .pillar-icon {
+            font-size: 2.8rem;
+            color: #1C6E8F;
+            margin-bottom: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        .pillar:hover .pillar-icon {
+            transform: scale(1.08);
+        }
+
+        .pillar h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .pillar p {
+            color: #3F627C;
+            line-height: 1.45;
+            font-size: 0.95rem;
+        }
+
+        /* 团队成员区域 */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.8rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #1C6E8F;
+            padding-left: 1.2rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid #eef3f8;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .member-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 24px 36px -14px rgba(0,0,0,0.12);
+            border-color: #CDE5F0;
+        }
+
+        .member-avatar {
+            background: linear-gradient(135deg, #D9EAF3, #B8D6E8);
+            padding: 2rem 0 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .member-card:hover .member-avatar {
+            background: linear-gradient(135deg, #C8E0ED, #A8CCE0);
+        }
+
+        .avatar-icon {
+            font-size: 4.5rem;
+            color: #205F81;
+            background: rgba(255,255,255,0.7);
+            width: 100px;
+            height: 100px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 10px 18px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .member-card:hover .avatar-icon {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 12px 22px rgba(0,0,0,0.1);
+        }
+
+        .member-info {
+            padding: 1.5rem 1.5rem 2rem;
+            flex: 1;
+        }
+
+        .member-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .member-role {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #1C6E8F;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: #EFF7FC;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            transition: all 0.2s ease;
+        }
+        .member-card:hover .member-role {
+            background: #E0F0F8;
+        }
+
+        .member-bio {
+            color: #365F7A;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            margin-bottom: 1.2rem;
+        }
+
+        .member-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .member-social a {
+            color: #7F9BB0;
+            transition: all 0.2s ease;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+
+        .member-social a:hover {
+            color: #1C6E8F;
+            transform: translateY(-2px);
+        }
+
+        /* 核心技术标签区 */
+        .tech-stack {
+            background: #FFFFFFD9;
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0 2rem;
+            text-align: center;
+            border: 1px solid rgba(28,110,143,0.2);
+            transition: all 0.3s ease;
+        }
+        .tech-stack:hover {
+            background: #FFFFFFF0;
+            border-color: rgba(28,110,143,0.35);
+            box-shadow: 0 8px 24px -12px rgba(0,0,0,0.1);
+        }
+
+        .tech-stack h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tech-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .tech-tag {
+            background: #EFF3F8;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1A546F;
+            transition: all 0.25s ease;
+            cursor: default;
+        }
+        .tech-tag:hover {
+            transform: translateY(-3px);
+            background: #1C6E8F;
+            color: white;
+            box-shadow: 0 4px 10px rgba(28,110,143,0.3);
+        }
+
+        /* 研究与愿景卡片 */
+        #v139 {
+            background: linear-gradient(110deg, #FFFFFF 0%, #F5Faff 100%);
+            border-radius: 1.8rem;
+            padding: 2rem;
+            margin: 1rem 0 1rem;
+            border: 1px solid #DEEBF3;
+            transition: all 0.3s ease;
+        }
+        #v139:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 32px -16px rgba(0,0,0,0.08);
+            border-color: #C5DEEE;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid #CDDFEA;
+            color: #6C8DA3;
+            font-size: 0.85rem;
+        }
+
+        /* 额外按钮悬浮通用样式（如有链接需要） */
+        a:not(.member-social a) {
+            transition: all 0.2s ease;
+        }
+        a:not(.member-social a):hover {
+            opacity: 0.8;
+        }
+
+        /* 响应式细节完善 */
+        @media (max-width: 760px) {
+            .container {
+                padding: 2rem 1.2rem;
+            }
+            .team-hero h1 {
+                font-size: 2.5rem;
+            }
+            .tagline {
+                font-size: 1.1rem;
+            }
+            .mission-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+            .pillars-grid {
+                gap: 1.2rem;
+            }
+            .team-grid {
+                gap: 1.2rem;
+            }
+            .tech-stack {
+                padding: 1.2rem;
+            }
+            .tech-tag {
+                font-size: 0.75rem;
+                padding: 0.3rem 1rem;
+            }
+            .stat-item {
+                min-width: 80px;
+                padding: 0.6rem 0.8rem;
+            }
+            .stat-number {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* 更小屏幕适配 */
+        @media (max-width: 480px) {
+            .team-hero h1 {
+                font-size: 2rem;
+            }
+            .badge {
+                font-size: 0.7rem;
+                padding: 0.3rem 1rem;
+            }
+            .pillar {
+                padding: 1.3rem;
+            }
+            .member-info {
+                padding: 1rem;
+            }
+            .member-name {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+  <!-- 注意：原jq.js引用保留，但未使用，如需交互可后续扩展 -->
+  <script src="js/jq.js"></script>
+ </head>
+ <body id="v1">
+  <div id="v2" class="container">
+   <!-- Hero 区域 -->
+   <div id="v3" class="team-hero">
+    <div id="v4" class="badge">
+     <i id="v5" class="fas fa-microchip" style="margin-right: 6px;"></i> 前沿技术 · 硬核工程
+    </div>
+    <h1 id="v6">NE <span id="v7" class="highlight">团队</span></h1>
+    <div id="v8" class="tagline">
+     <i id="v9" class="fas fa-bolt" style="color: #1C6E8F;"></i> 创新驱动 · 精密缔造未来
+    </div>
+    <div id="v10" class="desc">
+      一支由顶尖工程师、科学家与产品极客组成的精锐力量，专注于新能源、智能系统与高端装备研发。 以“Next Evolution”为信条，重塑工业边界，赋能可持续未来。
+    </div>
+   </div>
+   <!-- 使命 + 数据卡片 -->
+   <div id="v11" class="mission-card">
+    <div id="v12" class="mission-text">
+     <h3 id="v13"><i id="v14" class="fas fa-rocket" style="color:#1C6E8F;"></i> 我们的使命</h3>
+     <p id="v15">NE团队致力于攻克高精尖技术壁垒，从底层算法到系统集成，打造安全、高效、绿色的下一代能源与自动化解决方案。我们坚信，极致工程与前沿科学的融合将重新定义产业生态。</p>
+     <p id="v16" style="font-size:0.9rem;"><i id="v17" class="fas fa-globe-americas"></i> 已服务全球超过 35+ 家行业头部客户，落地项目覆盖智慧电网、氢能装备、工业机器人等领域。</p>
+    </div>
+    <div id="v18" class="mission-stats">
+     <div id="v19" class="stat-item">
+      <div id="v20" class="stat-number">
+        50+
+      </div>
+      <div id="v21" class="stat-label">
+        专利技术
+      </div>
+     </div>
+     <div id="v22" class="stat-item">
+      <div id="v23" class="stat-number">
+        12+
+      </div>
+      <div id="v24" class="stat-label">
+        行业奖项
+      </div>
+     </div>
+     <div id="v25" class="stat-item">
+      <div id="v26" class="stat-number">
+        98%
+      </div>
+      <div id="v27" class="stat-label">
+        项目成功率
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- 核心支柱: 体现团队技术深度 -->
+   <div id="v28" class="pillars-grid">
+    <div id="v29" class="pillar">
+     <div id="v30" class="pillar-icon">
+      <i id="v31" class="fas fa-drafting-compass"></i>
+     </div>
+     <h3 id="v32">系统架构</h3>
+     <p id="v33">全栈自研高实时控制系统，分布式边缘计算框架，毫秒级响应，满足军工级可靠性需求。</p>
+    </div>
+    <div id="v34" class="pillar">
+     <div id="v35" class="pillar-icon">
+      <i id="v36" class="fas fa-charging-station"></i>
+     </div>
+     <h3 id="v37">新能源技术</h3>
+     <p id="v38">下一代固态储氢、高密度能量管理算法，赋能低碳交通与储能基建。</p>
+    </div>
+    <div id="v39" class="pillar">
+     <div id="v40" class="pillar-icon">
+      <i id="v41" class="fas fa-brain"></i>
+     </div>
+     <h3 id="v42">AI 决策引擎</h3>
+     <p id="v43">深度强化学习预测性维护，多模态感知系统，让工业设备拥有“智能直觉”。</p>
+    </div>
+    <div id="v44" class="pillar">
+     <div id="v45" class="pillar-icon">
+      <i id="v46" class="fas fa-cubes"></i>
+     </div>
+     <h3 id="v47">精密制造</h3>
+     <p id="v48">微米级加工工艺 + 数字孪生产线，缩短迭代周期50%以上。</p>
+    </div>
+   </div>
+   <!-- 团队成员介绍 (NE 核心骨干) -->
+   <div id="v49" class="section-title">
+    <i id="v50" class="fas fa-users" style="font-size: 1.6rem;"></i> 核心团队
+    <span id="v51" style="font-size: 0.9rem; font-weight: normal; margin-left: 10px;">—— 跨界智慧 协同进化</span>
+   </div>
+   <div id="v52" class="team-grid">
+    <!-- 成员 1 -->
+    <div id="v53" class="member-card">
+     <div id="v54" class="member-avatar">
+      <div id="v55" class="avatar-icon">
+       <i id="v56" class="fas fa-user-astronaut"></i>
+      </div>
+     </div>
+     <div id="v57" class="member-info">
+      <div id="v58" class="member-name">
+        陈近南
+      </div>
+      <div id="v59" class="member-role">
+        创始人 &amp; CTO
+      </div>
+      <div id="v60" class="member-bio">
+        前 NASA 喷气推进实验室控制系统专家，MIT 博士。主导过多个兆瓦级能源系统项目，带领团队从零突破高精度并网技术。
+      </div>
+      <div id="v61" class="member-social">
+       <a id="v62" href="#"><i id="v63" class="fab fa-linkedin-in"></i></a>
+       <a id="v64" href="#"><i id="v65" class="fab fa-github"></i></a>
+      </div>
+     </div>
+    </div>
+    <!-- 成员 2 -->
+    <div id="v66" class="member-card">
+     <div id="v67" class="member-avatar">
+      <div id="v68" class="avatar-icon">
+       <i id="v69" class="fas fa-microscope"></i>
+      </div>
+     </div>
+     <div id="v70" class="member-info">
+      <div id="v71" class="member-name">
+        李蔚然
+      </div>
+      <div id="v72" class="member-role">
+        研发副总裁 · 材料科学
+      </div>
+      <div id="v73" class="member-bio">
+        斯坦福大学博士后，专注固态电解质材料，拥有12项国际专利。主导NE氢能存储核心单元开发，效率提升34%。
+      </div>
+      <div id="v74" class="member-social">
+       <a id="v75" href="#"><i id="v76" class="fab fa-linkedin-in"></i></a>
+       <a id="v77" href="#"><i id="v78" class="ai ai-google-scholar"></i></a>
+      </div>
+     </div>
+    </div>
+    <!-- 成员 3 -->
+    <div id="v79" class="member-card">
+     <div id="v80" class="member-avatar">
+      <div id="v81" class="avatar-icon">
+       <i id="v82" class="fas fa-robot"></i>
+      </div>
+     </div>
+     <div id="v83" class="member-info">
+      <div id="v84" class="member-name">
+        张智恒
+      </div>
+      <div id="v85" class="member-role">
+        AI 算法总监
+      </div>
+      <div id="v86" class="member-bio">
+        前 DeepMind 工程师，主导智能电网预测模型，多次斩获国际能源算法挑战赛冠军。打造NE自适应控制核心。
+      </div>
+      <div id="v87" class="member-social">
+       <a id="v88" href="#"><i id="v89" class="fab fa-twitter"></i></a>
+       <a id="v90" href="#"><i id="v91" class="fab fa-github"></i></a>
+      </div>
+     </div>
+    </div>
+    <!-- 成员 4 -->
+    <div id="v92" class="member-card">
+     <div id="v93" class="member-avatar">
+      <div id="v94" class="avatar-icon">
+       <i id="v95" class="fas fa-chart-line"></i>
+      </div>
+     </div>
+     <div id="v96" class="member-info">
+      <div id="v97" class="member-name">
+        林夏
+      </div>
+      <div id="v98" class="member-role">
+        战略产品负责人
+      </div>
+      <div id="v99" class="member-bio">
+        前特斯拉能源产品线经理，擅长将复杂技术转化为高可用产品方案，推动NE储能系统在北美市场落地。
+      </div>
+      <div id="v100" class="member-social">
+       <a id="v101" href="#"><i id="v102" class="fab fa-linkedin-in"></i></a>
+      </div>
+     </div>
+    </div>
+    <!-- 成员 5 -->
+    <div id="v103" class="member-card">
+     <div id="v104" class="member-avatar">
+      <div id="v105" class="avatar-icon">
+       <i id="v106" class="fas fa-microchip"></i>
+      </div>
+     </div>
+     <div id="v107" class="member-info">
+      <div id="v108" class="member-name">
+        Dr. Elena Voss
+      </div>
+      <div id="v109" class="member-role">
+        首席硬件架构师
+      </div>
+      <div id="v110" class="member-bio">
+        亚琛工大电力电子荣誉教授，IEEE 高级会员，带领硬件团队开发超高密度碳化硅驱动器，效率达99.2%。
+      </div>
+      <div id="v111" class="member-social">
+       <a id="v112" href="#"><i id="v113" class="fab fa-linkedin-in"></i></a>
+      </div>
+     </div>
+    </div>
+    <!-- 成员 6 -->
+    <div id="v114" class="member-card">
+     <div id="v115" class="member-avatar">
+      <div id="v116" class="avatar-icon">
+       <i id="v117" class="fas fa-cloud-sun"></i>
+      </div>
+     </div>
+     <div id="v118" class="member-info">
+      <div id="v119" class="member-name">
+        徐子恒
+      </div>
+      <div id="v120" class="member-role">
+        软件平台总监
+      </div>
+      <div id="v121" class="member-bio">
+        全栈架构专家，云原生基金会成员，构建了NE数字孪生平台，支持百万级设备并发。
+      </div>
+      <div id="v122" class="member-social">
+       <a id="v123" href="#"><i id="v124" class="fab fa-github"></i></a>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- 技术栈/硬核标签 -->
+   <div id="v125" class="tech-stack">
+    <h4 id="v126"><i id="v127" class="fas fa-cogs"></i> 核心技术生态</h4>
+    <div id="v128" class="tech-items">
+     <span id="v129" class="tech-tag">Rust / C++ 实时内核</span>
+     <span id="v130" class="tech-tag">PyTorch / TensorRT</span>
+     <span id="v131" class="tech-tag">ROS 2 / 自主系统</span>
+     <span id="v132" class="tech-tag">数字孪生(Digital Twin)</span>
+     <span id="v133" class="tech-tag">SiC 功率集成</span>
+     <span id="v134" class="tech-tag">联邦学习</span>
+     <span id="v135" class="tech-tag">IEC 61850 / 工业协议</span>
+     <span id="v136" class="tech-tag">java/c++/python</span>
+    </div>
+    <div id="v137" style="margin-top: 1rem; font-size:0.85rem; color:#346F8C;">
+     <i id="v138" class="fas fa-certificate"></i> ISO 26262 功能安全认证 · 国家CNAS实验室认可
+    </div>
+   </div>
+   <!-- 研究与愿景 -->
+   <div id="v139" style="background: linear-gradient(110deg, #FFFFFF 0%, #F5Faff 100%); border-radius: 1.8rem; padding: 2rem; margin: 1rem 0 1rem; border: 1px solid #DEEBF3;">
+    <div id="v140" style="display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap;">
+     <div id="v141" style="font-size: 2.5rem;">
+      <i id="v142" class="fas fa-eye" style="color:#1C6E8F;"></i>
+     </div>
+     <div id="v143">
+      <h3 id="v144" style="font-weight: 700; margin-bottom: 0.5rem;">NE 2026 开发目标</h3>
+      <p id="v145" style="color: #2F5A74;">让每一度电、每一份氢都智能流转。这不是环保口号。这是一次底层重构。我们正在开发的东西，代号 信鸽XG。别问是不是又一个微信。问就是：协议自研、端到端加密、去中心化消息路由、能源数据与社交图谱双链融合。</p>
+      <div id="v146" style="margin-top: 12px; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+       <span id="v147"><i id="v148" class="fas fa-check-circle" style="color:#249F5D;"></i> 支持阅后即焚 </span>
+       <span id="v149"><i id="v150" class="fas fa-check-circle" style="color:#249F5D;"></i> 端到端加密 </span>
+       <span id="v151"><i id="v152" class="fas fa-check-circle" style="color:#249F5D;"></i> 消息不留痕</span>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Footer 联系 & 文化 -->
+   <div id="v153" class="footer-note">
+    <div id="v154" style="margin-bottom: 0.5rem;">
+     <i id="v155" class="fab fa-qq"></i>1257607302|&nbsp;
+     <i id="v156" class="fas fa-server"></i> https://miyo.xn--yfrs56bche.top/1/703/ &nbsp;|&nbsp;
+     <i id="v157"></i>
+    </div>
+    <div id="v158">
+      © 2026 NE团队 — 硬核匠心，驱动未来进化
+    </div>
+   </div>
+  </div>
+ </body>
+</html>
